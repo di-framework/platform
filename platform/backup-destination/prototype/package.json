@@ -3,11 +3,11 @@
   "private": true,
   "type": "commonjs",
   "dependencies": {
-    "@pulumi/kubernetes": "4.34.2",
-    "@pulumi/pulumi": "3.273.0"
+    "@pulumi/kubernetes": "4.35.0",
+    "@pulumi/pulumi": "3.278.0"
   },
   "devDependencies": {
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "typescript": "~5.9.3"
   }
 }
