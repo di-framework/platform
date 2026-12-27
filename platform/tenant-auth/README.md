@@ -97,7 +97,7 @@ The PR is opened with the `BOT_PR_TOKEN` repository secret, so its checks start 
 published:
 
 ```yaml
-image: ghcr.io/di-framework/tenant-auth@sha256:5f36f1053c3f477758d9239bd84babb75abad712609a33324a8eba1a3e468f46
+image: ghcr.io/di-framework/tenant-auth@sha256:97314b8d396cdb254a4e8d70ced0071515c0b0ded16838c2f2e0f040149166c5
 ```
 
 Publishing needs the organization to allow Actions to write packages (issue #13).
@@ -141,7 +141,7 @@ controller point at it with platform config:
 
 ```yaml
 tenantAuth:
-  image: ghcr.io/di-framework/tenant-auth@sha256:5f36f1053c3f477758d9239bd84babb75abad712609a33324a8eba1a3e468f46
+  image: ghcr.io/di-framework/tenant-auth@sha256:97314b8d396cdb254a4e8d70ced0071515c0b0ded16838c2f2e0f040149166c5
   issuer: http://identity.identity.localhost:28280
   issuerUpstream: di-platform-gateway.wasmcloud.svc.cluster.local:80
   issuerUpstreamPodPort: 8080
