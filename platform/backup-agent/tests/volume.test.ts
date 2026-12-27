@@ -1397,7 +1397,10 @@ describe('pglite data directories (#492)', () => {
     expect(await readdir(workloads)).toEqual(['identity']);
     await rewrite(manifest.dataDirectories);
     expect(await runAgent(restore({ force: true }), io())).toBe(0);
-    expect(await readdir(workloads)).toEqual(['identity', 'identity.replaced-20261014T093000Z']);
+    expect((await readdir(workloads)).sort()).toEqual([
+      'identity',
+      'identity.replaced-20261014T093000Z',
+    ]);
   });
 
   test("retention: gc removes a backup's three objects and the directories it emptied", async () => {
