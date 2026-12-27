@@ -12,6 +12,7 @@ import {
   packPaths,
   packWorkspaces,
   parseArgs,
+  parseNpmPackOutput,
   parsePackedPaths,
   publishPacked,
   publishWorkspaces,
@@ -218,6 +219,55 @@ function packedFile(tarball: string, path: string): string {
   expect(result.exitCode).toBe(0);
   return result.stdout.toString();
 }
+
+/** `npm pack --json` output recorded from one throwaway package with each npm major. */
+function recordedPack(npm: string): string {
+  return readFileSync(join(import.meta.dir, 'fixtures', 'npm-pack', `npm-${npm}.json`), 'utf8');
+}
+
+describe('npm pack --json output', () => {
+  const expected = {
+    name: '@probe/throwaway',
+    version: '1.2.3',
+    filename: 'probe-throwaway-1.2.3.tgz',
+    files: [
+      { path: 'index.js', size: 17, mode: 420 },
+      { path: 'package.json', size: 67, mode: 420 },
+    ],
+  };
+
+  test('reads the array that npm 11 prints', () => {
+    const recorded = recordedPack('11.21.3');
+    expect(Array.isArray(JSON.parse(recorded))).toBe(true);
+    expect(parseNpmPackOutput(recorded, 'pkg')).toMatchObject(expected);
+  });
+
+  test('reads the object keyed by package name that npm 12 prints', () => {
+    const recorded = recordedPack('12.2.3');
+    expect(Object.keys(JSON.parse(recorded))).toEqual(['@probe/throwaway']);
+    expect(parseNpmPackOutput(recorded, 'pkg')).toMatchObject(expected);
+    expect(parseNpmPackOutput(recorded, 'pkg')).toEqual(
+      parseNpmPackOutput(recordedPack('11.21.3'), 'pkg'),
+    );
+  });
+
+  test('names the shape it cannot read instead of returning a partial result', () => {
+    const parse = (value: unknown) => () => parseNpmPackOutput(JSON.stringify(value), 'pkg');
+    expect(() => parseNpmPackOutput('npm notice\n', 'pkg')).toThrow('not JSON in pkg: npm notice');
+    expect(parse(null)).toThrow('npm pack printed null in pkg');
+    expect(parse('1.2.3')).toThrow('npm pack printed a string in pkg');
+    expect(parse([])).toThrow('printed 0 results in pkg');
+    expect(parse({})).toThrow('printed 0 results in pkg');
+    expect(parse({ a: expected, b: expected })).toThrow('printed 2 results in pkg');
+    expect(parse([[expected]])).toThrow('a result that is an array of 1 in pkg');
+    expect(parse({ '@probe/throwaway': null })).toThrow('a result that is null in pkg');
+    expect(parse([{ ...expected, filename: undefined }])).toThrow(
+      'an object with keys [name, version, files] in pkg',
+    );
+    expect(parse([{ ...expected, files: [{ size: 1 }] }])).toThrow('without a name, version');
+    expect(parse([{ ...expected, files: ['index.js'] }])).toThrow('without a name, version');
+  });
+});
 
 describe('release packs (#168)', () => {
   test('packs each public package once and records the tarball sha256', () => {
