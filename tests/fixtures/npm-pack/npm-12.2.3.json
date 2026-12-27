@@ -1,0 +1,26 @@
+{
+  "@probe/throwaway": {
+    "id": "@probe/throwaway@1.2.3",
+    "name": "@probe/throwaway",
+    "version": "1.2.3",
+    "size": 202,
+    "unpackedSize": 84,
+    "shasum": "d2e9087843ed51e786bc20e98325803a6ba1bf4b",
+    "integrity": "sha512-dEtmJWd2a2bJ22Mc8gsCpqspZt23ROnSDq01hTG2IyF+X3fH3hnIBA2f3kL6KkGMCfQgTHwD8B12siUqp5p+jw==",
+    "filename": "probe-throwaway-1.2.3.tgz",
+    "files": [
+      {
+        "path": "index.js",
+        "size": 17,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 67,
+        "mode": 420
+      }
+    ],
+    "entryCount": 2,
+    "bundled": []
+  }
+}

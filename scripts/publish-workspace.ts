@@ -185,6 +185,58 @@ export function sha256File(path: string): string {
 
 type NpmPackResult = { name: string; version: string; filename: string; files: { path: string }[] };
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isNpmPackResult(value: unknown): value is NpmPackResult {
+  return (
+    isRecord(value) &&
+    typeof value.name === 'string' &&
+    typeof value.version === 'string' &&
+    typeof value.filename === 'string' &&
+    Array.isArray(value.files) &&
+    value.files.every((file) => isRecord(file) && typeof file.path === 'string')
+  );
+}
+
+/** A short description of an unexpected JSON value, for an error message. */
+function shapeOf(value: unknown): string {
+  if (Array.isArray(value)) return `an array of ${value.length}`;
+  if (isRecord(value)) return `an object with keys [${Object.keys(value).join(', ')}]`;
+  return value === null ? 'null' : `a ${typeof value}`;
+}
+
+/**
+ * Reads the one tarball that `npm pack --json` reports for a single package. npm 11 and earlier
+ * print an array of results; npm 12 prints an object of results keyed by package name. `where`
+ * names the package directory in errors.
+ */
+export function parseNpmPackOutput(stdout: string, where: string): NpmPackResult {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(stdout);
+  } catch {
+    throw new Error(
+      `npm pack printed output that is not JSON in ${where}: ${stdout.slice(0, 200)}`,
+    );
+  }
+  if (!Array.isArray(parsed) && !isRecord(parsed)) {
+    throw new Error(`npm pack printed ${shapeOf(parsed)} in ${where}, not its results`);
+  }
+  const results: unknown[] = Array.isArray(parsed) ? parsed : Object.values(parsed);
+  const [packed] = results;
+  if (results.length !== 1) {
+    throw new Error(`npm pack printed ${results.length} results in ${where}, expected one`);
+  }
+  if (!isNpmPackResult(packed)) {
+    throw new Error(
+      `npm pack printed a result that is ${shapeOf(packed)} in ${where}, without a name, version, filename and files`,
+    );
+  }
+  return packed;
+}
+
 /** Runs `npm pack` (the packer `npm publish` uses) into `packDir` without lifecycle scripts. */
 export function npmPack(pkgDir: string, packDir: string): NpmPackResult {
   const result = Bun.spawnSync(
@@ -194,9 +246,7 @@ export function npmPack(pkgDir: string, packDir: string): NpmPackResult {
   if (result.exitCode !== 0) {
     throw new Error(result.stderr.toString() || `npm pack failed in ${pkgDir}`);
   }
-  const [packed] = JSON.parse(result.stdout.toString()) as NpmPackResult[];
-  if (!packed) throw new Error(`npm pack printed no result in ${pkgDir}`);
-  return packed;
+  return parseNpmPackOutput(result.stdout.toString(), pkgDir);
 }
 
 /**
