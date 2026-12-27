@@ -60,6 +60,8 @@ export const API_KEY_NAMESPACE_TENANT_AUTH_DIGESTS: readonly string[] = [
   'sha256:1a216e99214d27158c3732e6fbd2507429b2a70dfc5156250813765d9a295f8d',
   // ghcr.io/di-framework/tenant-auth
   'sha256:5f36f1053c3f477758d9239bd84babb75abad712609a33324a8eba1a3e468f46',
+  // ghcr.io/di-framework/tenant-auth
+  'sha256:97314b8d396cdb254a4e8d70ced0071515c0b0ded16838c2f2e0f040149166c5',
 ];
 
 /** Whether `image` is pinned by digest to one of `digests`. */
