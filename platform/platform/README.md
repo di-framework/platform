@@ -1622,7 +1622,7 @@ script is removed:
 
 ```yaml
 tenantAuth:
-  image: ghcr.io/di-framework/tenant-auth@sha256:97314b8d396cdb254a4e8d70ced0071515c0b0ded16838c2f2e0f040149166c5   # required, pinned by digest
+  image: ghcr.io/di-framework/tenant-auth@sha256:82a63e6e61b5e8c6dafe682e04681fcc0325b9e0876de0f9da86fcb9259c37a0   # required, pinned by digest
   issuer: http://identity.acme.localhost:28180               # identity-server, as pods and browsers name it
   oauthClient: { id: provisioner, secretName: tenant-auth-oauth } # the identity server's provisioner client; its secret in a Secret in the platform namespace, key `clientSecret`
   issuerUpstream: di-platform-gateway.wasmcloud.svc.cluster.local:80  # optional, for a loopback issuer
