@@ -7,7 +7,7 @@ image into local storage. Set `SMOKE_CHECK=true` to check both bundled entry
 points. `PUSH=true` additionally publishes the image; `make publish` in this
 directory enables both publishing and the smoke check.
 
-The tool uses `oci-builder` from the `oci-lib` Git tag `v0.1.10`, declared in the root workspace.
+The tool uses the `builder` module of the `oci-lib` crate from crates.io, declared in the root workspace under the dependency name `oci-builder`.
 The library handles the macOS guest and entitlement. The consumer does not
 patch the guest, TLS, or MTU. Its signature policy accepts unsigned Bun base
 images and local storage images, with HTTPS verification enabled.

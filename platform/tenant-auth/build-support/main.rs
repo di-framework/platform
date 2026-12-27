@@ -1,5 +1,7 @@
 //! Host-side image build/push for tenant-auth (oci-builder library).
-use oci_builder::{BuildRequest, Builder, Config, LogLevel, PushRequest, StorageDriver, startup};
+use oci_builder::builder::{
+    BuildRequest, Builder, Config, LogLevel, PushRequest, StorageDriver, startup,
+};
 use std::{
     env,
     error::Error,
@@ -81,7 +83,7 @@ fn run() -> Result<()> {
                 .write_all(record.message.as_bytes());
         });
         request.tag = Some(local_ref.clone());
-        request.isolation = oci_builder::Isolation::Chroot;
+        request.isolation = oci_builder::builder::Isolation::Chroot;
         request.labels.insert(
             "org.opencontainers.image.revision".to_owned(),
             revision.clone(),
@@ -192,7 +194,7 @@ RUN set -eu; \
             .lock()
             .write_all(record.message.as_bytes());
     });
-    request.isolation = oci_builder::Isolation::Chroot;
+    request.isolation = oci_builder::builder::Isolation::Chroot;
     builder.build(request).map_err(|error| error.to_string())?;
     eprintln!("[tenant-auth] Both entry points passed the smoke check");
     Ok(())
