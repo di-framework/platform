@@ -1,0 +1,19 @@
+version: 6.0.31
+name: di-framework-platform
+displayName: di-framework Platform Instances
+createdAt: "2026-12-27T06:02:57Z"
+description: Manage di-framework PlatformInstances from Headlamp.
+homeURL: https://github.com/di-framework/platform/blob/v6.0.31/platform/operator/headlamp-plugin/README.md
+license: MIT OR Apache-2.0
+keywords:
+  - headlamp
+  - kubernetes
+  - di-framework
+links:
+  - name: source
+    url: https://github.com/di-framework/platform/tree/v6.0.31/platform/operator/headlamp-plugin
+annotations:
+  headlamp/plugin/archive-url: https://github.com/di-framework/platform/releases/download/v6.0.31/di-framework-platform-6.0.31.tar.gz
+  headlamp/plugin/archive-checksum: sha256:fa603840c6ffa36c54f139f05073a0eebbe69e50584a22994261822efd863fff
+  headlamp/plugin/version-compat: ">=0.46.0"
+  headlamp/plugin/distro-compat: in-cluster,web,app
